@@ -1,0 +1,89 @@
+<h1>Relatório mensal SPASB</h1>
+
+<form method="get">
+
+Mês:
+
+<select name="mes">
+
+<option value="1" {% if mes == 1 %}selected{% endif %}>Janeiro</option>
+<option value="2" {% if mes == 2 %}selected{% endif %}>Fevereiro</option>
+<option value="3" {% if mes == 3 %}selected{% endif %}>Março</option>
+<option value="4" {% if mes == 4 %}selected{% endif %}>Abril</option>
+<option value="5" {% if mes == 5 %}selected{% endif %}>Maio</option>
+<option value="6" {% if mes == 6 %}selected{% endif %}>Junho</option>
+<option value="7" {% if mes == 7 %}selected{% endif %}>Julho</option>
+<option value="8" {% if mes == 8 %}selected{% endif %}>Agosto</option>
+<option value="9" {% if mes == 9 %}selected{% endif %}>Setembro</option>
+<option value="10" {% if mes == 10 %}selected{% endif %}>Outubro</option>
+<option value="11" {% if mes == 11 %}selected{% endif %}>Novembro</option>
+<option value="12" {% if mes == 12 %}selected{% endif %}>Dezembro</option>
+
+</select>
+
+{% for m in "123456789101112"|make_list %}
+
+<option value="{{ m }}"
+{% if mes == m|add:0 %}
+selected
+{% endif %}
+>
+
+{{ m }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+
+Ano:
+
+<input type="number"
+name="ano"
+value="{{ ano }}"
+>
+
+
+<button type="submit">
+
+Atualizar relatório
+
+</button>
+
+</form>
+
+
+<hr>
+
+
+<h2>Entradas</h2>
+
+<ul>
+{% for e in entradas %}
+<li>{{ e.data }} — {{ e.descricao }} — R$ {{ e.valor_total }}</li>
+{% endfor %}
+</ul>
+
+
+<h2>Despesas</h2>
+
+<ul>
+{% for d in despesas %}
+<li>{{ d.data }} — {{ d.descricao }} — R$ {{ d.valor }}</li>
+{% endfor %}
+</ul>
+
+
+<hr>
+
+
+<h2>Resumo</h2>
+
+<p>Total entradas: R$ {{ total_entradas }}</p>
+<p>Total ONG: R$ {{ total_ong }}</p>
+<p>Total veterinária: R$ {{ total_vet }}</p>
+<p>Total despesas: R$ {{ total_despesas }}</p>
+
+<h2>Saldo final: R$ {{ saldo }}</h2>
